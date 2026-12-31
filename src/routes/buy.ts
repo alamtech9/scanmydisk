@@ -27,11 +27,15 @@ export const Route = createFileRoute("/buy")({
             url.searchParams.get("ml_session_id") ||
             undefined;
           const plan = url.searchParams.get("plan") === "family" ? "family" : "personal";
+          const source =
+            url.searchParams.get("utm_source") || url.searchParams.get("ref") || undefined;
+          const medium = url.searchParams.get("utm_medium") || undefined;
           const s = await createDodoCheckout(
             request.headers.get("cookie"),
             country,
             { ml_visitor_id, ml_session_id },
             plan,
+            { source, medium },
           );
           return new Response(null, {
             status: 302,

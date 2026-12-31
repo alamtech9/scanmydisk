@@ -1,5 +1,5 @@
 export const WINDOWS_INSTALLER_URL =
-  "https://github.com/Firoj80/MacLattice/releases/download/windows-v0.1.16/ScanMyDisk-Setup-x64.exe";
+  "https://github.com/Firoj80/MacLattice/releases/download/windows-v0.1.17/ScanMyDisk-Setup-x64.exe";
 
 export const WINDOWS_DOWNLOAD_HREF = "/download/windows";
 
@@ -18,7 +18,7 @@ export const SITE = {
   familyComparePrice: "$13.98",
   familySavings: "$3.99",
   earlyBirdLimit: 20,
-  windowsVersion: "0.1.16",
+  windowsVersion: "0.1.17",
   windowsInstallerUrl: WINDOWS_INSTALLER_URL,
   /** Windows build is what we sell today. macOS is planned, not shipping. */
   appReady: true,

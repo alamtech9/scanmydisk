@@ -4,12 +4,14 @@ import { getSql } from "@/lib/db";
 import { dodoRequest, providerConfig, type ProviderLicense } from "@/lib/dodo-client";
 import { extractMinilyticsAttribution, type MinilyticsAttribution } from "@/lib/minilytics-attribution";
 export type CheckoutPlan = "personal" | "family";
+export type CheckoutSource = { source?: string; medium?: string };
 
 export async function createDodoCheckout(
   cookieHeader: string | null = null,
   _country?: string,
   fallbackAttribution?: Partial<MinilyticsAttribution>,
   plan: CheckoutPlan = "personal",
+  checkoutSource?: CheckoutSource,
 ) {
   const { ml_visitor_id, ml_session_id } = extractMinilyticsAttribution(
     cookieHeader,
@@ -30,6 +32,8 @@ export async function createDodoCheckout(
       platform: "windows",
       plan,
       expected_keys: String(expectedKeys),
+      source: (checkoutSource?.source ?? "").trim().slice(0, 64),
+      medium: (checkoutSource?.medium ?? "").trim().slice(0, 64),
       ml_visitor_id: ml_visitor_id ?? "",
       ml_session_id: ml_session_id ?? "",
     },
